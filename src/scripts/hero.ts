@@ -78,8 +78,8 @@ export function initHero() {
   const cycle = () => {
     if (p > 0.004) return;
     cars.forEach((c) => c.classList.remove('on'));
-    carI = (carI + 1) % (cars.length + 1);
-    if (carI < cars.length) cars[carI].classList.add('on');
+    carI = (Math.max(carI, -1) + 1) % (cars.length + 1); // -2 (cleared after the dive) restarts at the first world
+    cars[carI]?.classList.add('on');
   };
 
   if (reduce) {

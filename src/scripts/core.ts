@@ -52,9 +52,10 @@ function frame(t: number) {
   lastY = S.y;
   S.vy = raw;
   S.vel += (raw - S.vel) * 0.12; // smoothed, used by shaders
-  for (const f of frameFns) f();
-  requestAnimationFrame(frame);
+  requestAnimationFrame(frame); // queued first: one failing step must never freeze the whole page
+  for (const f of frameFns) { try { f(); } catch (e) { if (!failed.has(f)) { failed.add(f); console.error(e); } } }
 }
+const failed = new WeakSet<Fn>();
 
 export function start() {
   document.body.append(probe, probeL);

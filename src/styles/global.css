@@ -22,6 +22,8 @@
 
 *, *::before, *::after { box-sizing: border-box; }
 html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; background: var(--white); }
+/* the canvas past the page (overscroll, the strip by Safari's bottom bar) takes the colour of the end you are near */
+html.at-end { background: var(--ink); }
 html.lenis, html.lenis body { height: auto; }
 .lenis.lenis-smooth { scroll-behavior: auto !important; }
 .lenis.lenis-stopped { overflow: clip; }
@@ -301,9 +303,10 @@ ol, ul { list-style: none; }
   .contact__grid { grid-column: 1; grid-row: 4; grid-template-columns: repeat(3, 1fr) auto; }
   .contact__badge { margin: 0; }
 }
-.foot { background: var(--ink); color: var(--white); padding: 0 var(--m) var(--m); overflow: hidden; }
+.foot { background: var(--ink); color: var(--white); padding: 0 var(--m) calc(clamp(40px, 7vh, 72px) + env(safe-area-inset-bottom, 0px)); overflow: hidden; }
 .foot__mark { color: var(--white); overflow: hidden; padding-top: clamp(30px, 8vh, 80px); }
-.foot__mark svg { width: 100%; height: auto; fill: currentColor; }
+.foot__mark svg { display: block; width: 100%; height: auto; fill: currentColor; }
+@media (max-width: 1023px) { .foot__mark svg { width: 66.667%; } }
 .js .foot__mark svg { transform: translate3d(0, 60%, 0); transition: transform 2.4s var(--ease); }
 .js .foot__mark.in svg { transform: none; }
 .foot__row { display: flex; flex-wrap: wrap; gap: 8px 22px; justify-content: space-between; align-items: center; margin-top: 18px; font: 400 var(--lbl)/1.3 var(--f-t); }

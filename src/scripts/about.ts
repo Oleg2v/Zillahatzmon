@@ -33,6 +33,11 @@ export function initAbout() {
     new IntersectionObserver((e) => { vis = e[0].isIntersecting; if (vis) pics.forEach((p) => p.querySelector('img')!.loading = 'eager'); }).observe(cyc);
     setInterval(() => { if (!vis || document.hidden) return; pics[i].classList.remove('on'); i = (i + 1) % pics.length; pics[i].classList.add('on'); }, 1700);
   }
+  // past the middle of the page the root canvas turns ink, so overscroll below the footer is not a white strip
+  let half = 0, end: boolean | null = null;
+  onMeasure(() => { half = (document.documentElement.scrollHeight - S.vh) / 2; });
+  onFrame(() => { const e = S.y > half; if (e !== end) { end = e; document.documentElement.classList.toggle('at-end', e); } });
+
   const fm = document.querySelector('[data-foot-mark]');
   if (fm) new IntersectionObserver((e, o) => { if (e[0].isIntersecting) { fm.classList.add('in'); o.disconnect(); } }, { rootMargin: '0px 0px -5% 0px' }).observe(fm);
 }
