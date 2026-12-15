@@ -9,11 +9,9 @@ const words = (s: string) => s.split(' ');
     <h2 class="about__big" id="about-title"><Fit text={ABOUT.big} letters /></h2>
   </div>
   <div class="about__mid">
-    <div class="about__pic" data-zoom><Pic k="about-studio" sizes="(max-width: 767px) 62vw, 36vw" /></div>
-    <div class="about__intro">
-      <p class="lbl" data-fade>{ABOUT.label}</p>
-      <p class="about__txt" data-lines>{ABOUT.intro}</p>
-    </div>
+    <p class="lbl about__lbl" data-fade>{ABOUT.label}</p>
+    <div class="about__pic" data-zoom><Pic k="about-studio" sizes="(max-width: 767px) 65vw, 45vw" /></div>
+    <p class="about__txt about__intro" data-lines>{ABOUT.intro}</p>
   </div>
   <div class="about__grid">
     {ABOUT.blocks.map((b) => (
