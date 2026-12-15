@@ -1,6 +1,7 @@
 ---
 import { CONTACT, SITE } from '../content/site';
 import Wordmark from './Wordmark.astro';
+import kk from '../content/kikkey.json';
 ---
 <footer class="foot" data-scheme="dark" data-bg="#372B29" data-fg="#FFFFFF">
   <div class="foot__mark" data-foot-mark><Wordmark ref /></div>
@@ -11,4 +12,10 @@ import Wordmark from './Wordmark.astro';
     <a href={`tel:${SITE.tel}`}>{SITE.phone}</a>
     <span>{SITE.year}</span>
   </div>
+  <p class="foot__credit">
+    <a href="https://kikkey.com" target="_blank" rel="noopener" aria-label="Designed & developed by kikkey.com (opens in a new tab)">
+      <span aria-hidden="true">Designed &amp; developed by</span>
+      <svg class="kk" viewBox={kk.viewBox} aria-hidden="true" focusable="false">{kk.paths.map((d) => <path d={d} />)}</svg>
+    </a>
+  </p>
 </footer>

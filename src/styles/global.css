@@ -311,6 +311,11 @@ ol, ul { list-style: none; }
 .js .foot__mark.in svg { transform: none; }
 .foot__row { display: flex; flex-wrap: wrap; gap: 8px 22px; justify-content: space-between; align-items: center; margin-top: 18px; font: 400 var(--lbl)/1.3 var(--f-t); }
 .foot__row .soc { display: flex; gap: 14px; }
+/* studio credit, as on the other kikkey sites: quiet, under the copyright */
+.foot__credit { display: flex; justify-content: flex-end; margin-top: 14px; font: 400 var(--lbl)/1.3 var(--f-t); }
+.foot__credit a { display: inline-flex; align-items: baseline; gap: .5em; padding: 8px 0; margin: -8px 0; color: var(--rose); transition: color .4s var(--ease); }
+.foot__credit .kk { height: 1em; width: auto; fill: currentColor; align-self: baseline; transform: translateY(.18em); }
+@media (hover: hover) { .foot__credit a:hover { color: var(--white); } }
 
 /* ---------- reduced motion ---------- */
 @media (prefers-reduced-motion: reduce) {
