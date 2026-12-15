@@ -1,0 +1,9 @@
+---
+import wm from '../content/wordmark.json';
+interface Props { label?: string; class?: string; ref?: boolean }
+// The first use on the page carries the paths; later uses point at them.
+const { label = 'studio Zillah Atzmon', class: cls = '', ref = false } = Astro.props;
+---
+{ref
+  ? <svg class={cls} viewBox={wm.viewBox} role="img" aria-label={label}><use href="#wm-paths" /></svg>
+  : <svg class={cls} viewBox={wm.viewBox} role="img" aria-label={label}><g id="wm-paths"><path d={wm.studio} /><path d={wm.name} /></g></svg>}

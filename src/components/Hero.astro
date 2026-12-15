@@ -1,0 +1,23 @@
+---
+import { SLOGAN, SITE } from '../content/site';
+import Wordmark from './Wordmark.astro';
+---
+<div class="hero" id="top" data-hero>
+  <div class="hero__stage">
+    <div class="hero__sheet" data-sheet></div>
+    <div class="hero__inner" data-hero-inner>
+      <h1 class="slogan" data-slogan aria-label={SLOGAN.join(' ')}>
+        {SLOGAN.map((w, i) => (
+          <span class="sw" data-w={w} style={`--d:${[0, 120, 350, 640, 1020][i] + 250}ms`} aria-hidden="true"><span class="sw__lit">{[...w].map((c, j) => (
+            <span class={`ch${w === 'world' && c === 'o' ? ' ch--o' : ''}`} data-ch>{c}{w === 'world' && c === 'o' && <span class="owin"><img src="/img/hotels-tray-640.webp" width="640" height="853" alt="" loading="lazy" /></span>}</span>
+          ))}</span></span>
+        ))}
+      </h1>
+    </div>
+    <a class="hero__badge badge" href={SITE.booking} target="_blank" rel="noopener" data-badge>
+      <span class="b"><img src="/svg/badge.svg" width="100" height="69" alt="" /></span>
+      <span class="sr-only">Schedule your intro call (opens Google Calendar in a new tab)</span>
+    </a>
+    <div class="hero__mark" data-mark aria-hidden="true"><Wordmark /></div>
+  </div>
+</div>

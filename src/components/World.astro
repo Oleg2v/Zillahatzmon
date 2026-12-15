@@ -1,0 +1,71 @@
+---
+import type { Project } from '../content/site';
+import { WORK } from '../content/site';
+import Pic from './Pic.astro';
+import Fit from './Fit.astro';
+interface Props { p: Project; next?: Project; first?: boolean; carousel?: string[] }
+const { p, next, first = false, carousel = [] } = Astro.props;
+const t = p.theme;
+const N = p.images.length;
+const middle = p.images.slice(1, N - 1);
+const texts: { kind: 'p' | 's'; text: string }[] = [
+  ...p.paragraphs.map((text) => ({ kind: 'p' as const, text })),
+  { kind: 's' as const, text: p.scope },
+];
+const beats = Array.from({ length: Math.max(texts.length, middle.length) }, (_, j) => ({
+  img: Math.min(j, middle.length - 1) + 1,
+  text: texts[j],
+}));
+const style = `--bg:${t.bg};--fg:${t.fg};--ttl:${t.title};--label:${t.label};--pc0:${t.bg}`;
+---
+<article class="world" id={p.id} data-world data-mode={p.mode} data-scheme={t.scheme} data-bg={t.bg} data-fg={t.fg} style={style} aria-labelledby={`t-${p.id}`}>
+  <div class={`w-stage${first ? '' : ' wait'}`} data-stage>
+    <div class="w-frame" data-frame>
+      {p.images.map((k, j) => (
+        <Pic k={k} class={j === 0 ? 'on' : ''} sizes="100vw" eager={first && j === 0} high={first && j === 0}
+             decorative={j === 0 && !first} attrs={{ 'data-i': j }} />
+      ))}
+      {next && <Pic k={next.images[0]} sizes="100vw" decorative attrs={{ 'data-i': N, 'data-join': '' }} />}
+      {carousel.map((k, j) => (
+        <Pic k={k} class="car" sizes="(max-width: 767px) 40vw, 20vw" decorative attrs={{ 'data-car': j }} />
+      ))}
+    </div>
+    <div class="w-gl" data-gl></div>
+  </div>
+  <div class="w-flow" data-flow>
+    {first ? <slot name="hero" /> : <div class="w-gap" aria-hidden="true"></div>}
+    <header class="w-head" data-head>
+      {first && (
+        <div class="w-intro" id="work">
+          <h2 data-lines>{WORK.title.join(' ')}</h2>
+          <p class="mono" data-fade>{WORK.sub}</p>
+        </div>
+      )}
+      <div class="w-head__row"><span class="w-num" data-fade>{p.n}</span></div>
+      <h3 class="w-title fitbox" id={`t-${p.id}`}>
+        {p.title.map((line) => <Fit text={line} letters />)}
+      </h3>
+    </header>
+    <div class="w-story">
+      {beats.map((b, j) => (
+        <div class={`beat${b.text ? '' : ' beat--img'}`} data-beat={b.img} data-full={b.text ? undefined : ''}>
+          {b.text && (
+            <div class="beat__card"><div class="beat__inner">
+              {b.text.kind === 'p'
+                ? <p class="w-desc" data-lines>{b.text.text}</p>
+                : <p class="w-scope" data-fade><span class="k">(services)</span>{b.text.text}</p>}
+            </div></div>
+          )}
+        </div>
+      ))}
+    </div>
+    <div class="w-out" data-out={N - 1}></div>
+    {next && (
+      <a class="w-next" href={`#${next.id}`} data-next={N}>
+        <span class="lbl">(next project)</span>
+        <span class="nm"><span class="roll"><span>{next.name}</span><span aria-hidden="true">{next.name}</span></span></span>
+      </a>
+    )}
+    <div class={`w-tail${next ? '' : ' w-tail--end'}`} data-tail aria-hidden="true"></div>
+  </div>
+</article>

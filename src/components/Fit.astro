@@ -1,0 +1,15 @@
+---
+// One display line that fills the width of its container, using the ink width measured from Fahkwang.
+import type from '../content/type.json';
+interface Props { text: string; letters?: boolean; tag?: string; class?: string }
+const { text, letters = false, tag = 'span', class: cls = '' } = Astro.props;
+const f = (type.fit as Record<string, { adv: number; ink: number; lsb: number }>)[text];
+if (!f) throw new Error('measure "' + text + '" in scripts/type.py first');
+const Tag = tag as any;
+const chars = [...text];
+---
+<Tag class={`fit ${cls}`} style={`--em:${(f.ink + 0.004).toFixed(4)};--lsb:${f.lsb}`} {...(letters ? { 'data-letters': '' } : {})}>
+  {letters ? (
+    <Fragment><span class="sr-only">{text}</span><span class="letters" aria-hidden="true">{chars.map((c, i) => <span class="lt" style={`--i:${i}`}>{c}</span>)}</span></Fragment>
+  ) : text}
+</Tag>

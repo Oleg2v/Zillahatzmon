@@ -1,0 +1,32 @@
+---
+import { SERVICES, SERVICES_INTRO } from '../content/site';
+import Pic from './Pic.astro';
+---
+<section class="svc" id="services" data-svc data-scheme="dark" data-bg="#372B29" data-fg="#FFFFFF" style={`--n:${SERVICES.length}`} aria-labelledby="svc-title">
+  <div class="svc__track" data-svc-track>
+    <div class="svc__stage">
+      <div class="svc__media" data-svc-media>
+        {SERVICES.map((s, i) => <Pic k={s.img} class={i === 0 ? 'on' : ''} sizes="100vw" decorative attrs={{ 'data-svc-img': i }} />)}
+      </div>
+      <div class="svc__3d" data-svc-3d aria-hidden="true"></div>
+      <div class="svc__scrim" aria-hidden="true"></div>
+      <div class="svc__ui">
+        <div class="svc__top">
+          <p class="lbl" data-fade>{SERVICES_INTRO.label}</p>
+          <p class="lbl" data-fade style="--d:120ms; text-align:right; max-width: 18em">{SERVICES_INTRO.line}</p>
+        </div>
+        <h2 class="svc__title" id="svc-title" data-lines>{SERVICES_INTRO.title}</h2>
+        <div class="svc__bottom">
+          <ol class="svc__list" data-svc-list>
+            {SERVICES.map((s, i) => (
+              <li class={i === 0 ? 'on' : ''}><span class="i" aria-hidden="true">({i + 1})</span><span class="nm">{s.name}</span></li>
+            ))}
+          </ol>
+          <div class="svc__desc" data-svc-desc>
+            {SERVICES.map((s, i) => <p class={i === 0 ? 'on' : ''} data-split-lines>{s.text}</p>)}
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>

@@ -1,0 +1,32 @@
+---
+import { CONTACT, SITE } from '../content/site';
+import Pic from './Pic.astro';
+import Fit from './Fit.astro';
+const photos = ['contact-a', 'contact-b', 'contact-c', 'contact-d'];
+---
+<section class="contact" id="contact" data-contact data-scheme="dark" data-bg="#372B29" data-fg="#FFFFFF" aria-labelledby="contact-title">
+  <p class="lbl" data-fade>{CONTACT.label}</p>
+  <h2 class="contact__title fitbox" id="contact-title">
+    <a href={`mailto:${SITE.email}`} data-roll-fit>
+      <span class="roll"><span><Fit text="LET'S TALK" letters /></span><span aria-hidden="true"><Fit text="LET'S TALK" /></span></span>
+    </a>
+  </h2>
+  <p class="contact__line" data-lines>{CONTACT.line}</p>
+  <div class="contact__photos" data-cycle aria-hidden="true">
+    {photos.map((k, i) => <Pic k={k} class={i === 0 ? 'on' : ''} sizes="(max-width: 899px) 46vw, 22vw" decorative />)}
+  </div>
+  <div class="contact__grid">
+    <div data-fade><span class="lbl">{CONTACT.labels.email}</span><a href={`mailto:${SITE.email}`}><span class="roll"><span>{SITE.email}</span><span aria-hidden="true">{SITE.email}</span></span></a></div>
+    <div data-fade style="--d:100ms"><span class="lbl">{CONTACT.labels.phone}</span><a href={`tel:${SITE.tel}`}><span class="roll"><span>{SITE.phone}</span><span aria-hidden="true">{SITE.phone}</span></span></a></div>
+    <div data-fade style="--d:200ms"><span class="lbl">{CONTACT.labels.follow}</span>
+      <span class="follow">
+        <a href={SITE.instagram} target="_blank" rel="noopener"><span class="roll"><span>Instagram</span><span aria-hidden="true">Instagram</span></span></a>
+        <a href={SITE.tiktok} target="_blank" rel="noopener"><span class="roll"><span>tiktok</span><span aria-hidden="true">tiktok</span></span></a>
+      </span>
+    </div>
+    <a class="badge contact__badge" href={SITE.booking} target="_blank" rel="noopener" data-fade style="--d:300ms">
+      <span class="b"><img src="/svg/badge.svg" width="100" height="69" alt="" loading="lazy" /></span>
+      <span class="sr-only">Schedule your intro call (opens Google Calendar in a new tab)</span>
+    </a>
+  </div>
+</section>

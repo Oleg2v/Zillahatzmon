@@ -1,0 +1,38 @@
+---
+import { ABOUT } from '../content/site';
+import Pic from './Pic.astro';
+import Fit from './Fit.astro';
+const words = (s: string) => s.split(' ');
+---
+<section class="about" id="about" data-about data-scheme="light" data-bg="#FFFFFF" data-fg="#372B29" aria-labelledby="about-title">
+  <div class="about__head fitbox">
+    <h2 class="about__big" id="about-title"><Fit text={ABOUT.big} letters /></h2>
+  </div>
+  <div class="about__mid">
+    <div class="about__pic" data-zoom><Pic k="about-studio" sizes="(max-width: 767px) 62vw, 36vw" /></div>
+    <div class="about__intro">
+      <p class="lbl" data-fade>{ABOUT.label}</p>
+      <p class="about__txt" data-lines>{ABOUT.intro}</p>
+    </div>
+  </div>
+  <div class="about__grid">
+    {ABOUT.blocks.map((b) => (
+      <div class="about__row">
+        <p class="lbl" data-fade>{b.label}</p>
+        {b.lead ? (
+          <p class="about__lead focus" data-focus>
+            <span class="ghost" aria-hidden="true" data-t={b.text}></span>
+            {words(b.text).map((w, i) => <Fragment><span class="w">{w}</span>{i < words(b.text).length - 1 ? ' ' : ''}</Fragment>)}
+          </p>
+        ) : (
+          <p class="about__txt" data-lines>{b.text}</p>
+        )}
+      </div>
+    ))}
+  </div>
+  <p class="about__close" data-lines>{ABOUT.closing}</p>
+  <a class="cta" href="#contact">
+    <span class="mono">{ABOUT.cta.label}</span>
+    <span class="t"><span class="roll"><span><span class="dk">{ABOUT.cta.link}</span><span class="ph">Let's connect</span></span><span aria-hidden="true"><span class="dk">{ABOUT.cta.link}</span><span class="ph">Let's connect</span></span></span></span>
+  </a>
+</section>

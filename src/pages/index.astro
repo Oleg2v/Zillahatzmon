@@ -1,0 +1,33 @@
+---
+import Base from '../layouts/Base.astro';
+import Header from '../components/Header.astro';
+import Hero from '../components/Hero.astro';
+import World from '../components/World.astro';
+import Services from '../components/Services.astro';
+import About from '../components/About.astro';
+import Contact from '../components/Contact.astro';
+import Footer from '../components/Footer.astro';
+import { PROJECTS } from '../content/site';
+const carousel = PROJECTS.slice(1).map((p) => p.images[0]);
+---
+<Base>
+  <Header />
+  <main id="main">
+    {PROJECTS.map((p, i) => (
+      i === 0 ? (
+        <World p={p} next={PROJECTS[1]} first carousel={carousel}>
+          <Hero slot="hero" />
+        </World>
+      ) : (
+        <World p={p} next={PROJECTS[i + 1]} />
+      )
+    ))}
+    <Services />
+    <About />
+    <Contact />
+  </main>
+  <Footer />
+  <script>
+    import '../scripts/main';
+  </script>
+</Base>

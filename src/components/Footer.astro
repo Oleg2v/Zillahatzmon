@@ -1,0 +1,14 @@
+---
+import { CONTACT, SITE } from '../content/site';
+import Wordmark from './Wordmark.astro';
+---
+<footer class="foot" data-scheme="dark" data-bg="#372B29" data-fg="#FFFFFF">
+  <div class="foot__mark" data-foot-mark><Wordmark ref /></div>
+  <div class="foot__row">
+    <span>{CONTACT.footerLabel}</span>
+    <span class="soc"><a href={SITE.instagram} target="_blank" rel="noopener">Instagram</a><a href={SITE.tiktok} target="_blank" rel="noopener">TikTok</a></span>
+    <a href={`mailto:${SITE.email}`}>{SITE.email}</a>
+    <a href={`tel:${SITE.tel}`}>{SITE.phone}</a>
+    <span>{SITE.year}</span>
+  </div>
+</footer>
