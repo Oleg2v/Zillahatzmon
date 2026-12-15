@@ -47,9 +47,20 @@ export function initWorlds(hero: { progress: () => number }) {
       keys.sort((a, b) => a.y - b.y);
       w.keys = keys;
       const segs: Seg[] = [{ y: -1e9, f: 1 }];
-      // the frame reaches its column before the first paragraph comes up, so text never crosses the photo
-      w.beats.forEach((b, j) => segs.push({ y: docTop(b) - (j === 0 ? 0.98 : 0.5) * vh, f: b.hasAttribute('data-full') ? 1 : 0 }));
-      segs.push({ y: docTop(w.out) - 0.5 * vh, f: 1 });
+      // text never crosses the photo: the frame reaches its column before the first paragraph comes up,
+      // and grows back to full width only once the last card has left the top of the screen
+      const afterCard = (y: number, prev?: HTMLElement) => {
+        const c = prev?.querySelector<HTMLElement>('.beat__card');
+        return c ? Math.max(y, docTop(c) + c.offsetHeight + 0.24 * vh) : y;
+      };
+      w.beats.forEach((b, j) => {
+        const full = b.hasAttribute('data-full');
+        let y = docTop(b) - (j === 0 ? 0.98 : 0.5) * vh;
+        if (full && j > 0) y = afterCard(y, w.beats[j - 1]);
+        segs.push({ y, f: full ? 1 : 0 });
+      });
+      const lastB = w.beats[w.beats.length - 1];
+      segs.push({ y: lastB && !lastB.hasAttribute('data-full') ? afterCard(docTop(w.out) - 0.5 * vh, lastB) : docTop(w.out) - 0.5 * vh, f: 1 });
       w.segs = segs;
       w.rectKey = '';
     }

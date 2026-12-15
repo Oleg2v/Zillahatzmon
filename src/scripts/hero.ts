@@ -33,6 +33,7 @@ export function initHero() {
   let p = 0, done = false;
 
   const stageEl = hero.querySelector<HTMLElement>('.hero__stage')!;
+  const portrait = matchMedia('(max-width: 767px), (max-aspect-ratio: 11/10)');
   // layout position (ignores transforms) of an element inside the hero stage
   const lay = (el: HTMLElement) => {
     let x = 0, y = 0, n: HTMLElement | null = el;
@@ -52,6 +53,12 @@ export function initHero() {
     letters.forEach((l) => { const r = lay(l.el); l.cx = r.x + r.w / 2; l.cy = r.y + r.h / 2; });
     oBox = lay(oL.el);
     const sl = lay(slogan);
+    // portrait screens: the badge sits midway between the slogan's last baseline and the wordmark
+    if (portrait.matches) {
+      const base = oBox.y + baseFromTop, mk = lay(mark).y;
+      badge.style.top = ((base + mk) / 2 - badge.offsetHeight / 2).toFixed(1) + 'px';
+      badge.style.bottom = 'auto';
+    } else { badge.style.top = ''; badge.style.bottom = ''; }
     slogan.style.transformOrigin = `${(oBox.x + OCX * fs - sl.x).toFixed(1)}px ${(oBox.y + baseFromTop - OCY * fs - sl.y).toFixed(1)}px`;
   });
 

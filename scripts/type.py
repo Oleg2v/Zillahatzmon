@@ -99,6 +99,10 @@ fit = {}
 for t in titles:
     b = ink(fah_tt, fah, t)
     fit[t] = {'adv': round(advance(fah, F_UPEM, t), 4), 'ink': round(b[2] - b[0], 4), 'lsb': round(b[0], 4)}
+    # pair kerning after each letter: lines split into per-letter boxes lose it, so it is put back as a margin
+    kern = [round(advance(fah, F_UPEM, t[i:i + 2]) - advance(fah, F_UPEM, t[i]) - advance(fah, F_UPEM, t[i + 1]), 4)
+            for i in range(len(t) - 1)] + [0]
+    if any(kern): fit[t]['kern'] = kern
 
 # ---------- counter of O ----------
 gs = fah_tt.getGlyphSet(); cmap = fah_tt.getBestCmap(); gO = cmap[ord('O')]

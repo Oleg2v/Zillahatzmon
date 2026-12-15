@@ -4,6 +4,7 @@ import { WORK } from '../content/site';
 import Pic from './Pic.astro';
 import Fit from './Fit.astro';
 import { img } from '../lib/img';
+import type from '../content/type.json';
 interface Props { p: Project; next?: Project; first?: boolean; carousel?: string[] }
 const { p, next, first = false, carousel = [] } = Astro.props;
 const t = p.theme;
@@ -56,7 +57,7 @@ const style = `--bg:${t.bg};--fg:${t.fg};--ttl:${t.title};--label:${t.label};--p
             <div class="beat__card"><div class="beat__inner">
               {b.text.kind === 'p'
                 ? <p class="w-desc" data-lines>{b.text.text}</p>
-                : <p class="w-scope" data-fade><span class="k">(services)</span>{b.text.text}</p>}
+                : <p class="w-scope" data-fade><span class="k">(services)</span>{b.text.text.split(' · ').map((it, i, all) => <Fragment><span class="nw">{it}{i < all.length - 1 ? '\u00a0·' : ''}</span>{i < all.length - 1 ? ' ' : ''}</Fragment>)}</p>}
             </div></div>
           )}
         </div>
@@ -64,7 +65,7 @@ const style = `--bg:${t.bg};--fg:${t.fg};--ttl:${t.title};--label:${t.label};--p
     </div>
     <div class="w-out" data-out={N - 1}></div>
     {next && (
-      <a class="w-next" href={`#${next.id}`} data-next={N}>
+      <a class="w-next" href={`#${next.id}`} data-next={N} style={`--lsb:${(type.fit as Record<string, { lsb: number }>)[next.title[0]]?.lsb ?? 0}`}>
         <span class="lbl">(next project)</span>
         <span class="nm"><span class="roll"><span>{next.name}</span><span aria-hidden="true">{next.name}</span></span></span>
       </a>

@@ -20,7 +20,7 @@ export const IMAGES = [
   { key: 'soos-chair', src: 'ig:DehYNj_DFJs/05.jpg', alt: 'A clear speaker resting on a brushed-aluminium armchair', focus: [0.5, 0.6] },
   // (3) Miriam Merenfeld Jewelry
   { key: 'miriam-name', src: 'ig:DZsAnrIgkpR/05.jpg', alt: 'Silver chain with a drop pendant worn with a black camisole, marked Miriam Merenfeld Jewelry', focus: [0.12, 0.45] },
-  { key: 'miriam-collage', src: F + 'R3CNB92xlpNxjkVFb7nqX3Krls.png', alt: 'Collage of nine jewelry photographs, each piece on its own coloured ground', focus: [0.5, 0.5] },
+  { key: 'miriam-collage', src: F + 'R3CNB92xlpNxjkVFb7nqX3Krls.png', alt: 'Collage of nine jewelry photographs, each piece on its own coloured ground', focus: [1, 1] },
   { key: 'miriam-r', src: F + 'Rg9NaFLQRWRjzjOs89sxewAko.png', alt: 'Silver blackletter R charm on burgundy paper in a band of raking light', focus: [0.5, 0.5] },
   { key: 'miriam-tags', src: F + '0S2Ow92GE7SODYdcl0NXniYac.png', alt: 'Tag pendants on paired strands laid across dusty-blue paper', focus: [0.5, 0.5] },
   { key: 'miriam-chet', src: F + 'kzGy3mHjUiZkqHRGbpjsJSmtTVw.png', alt: 'Gold letter charm and a round gold disc on greige paper', focus: [0.5, 0.45] },
