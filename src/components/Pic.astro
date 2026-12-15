@@ -1,10 +1,10 @@
 ---
 import { img, srcset, fallback, pos } from '../lib/img';
 interface Props {
-  k: string; sizes?: string; eager?: boolean; high?: boolean; class?: string; alt?: string;
+  k: string; sizes?: string; eager?: boolean; high?: boolean; low?: boolean; class?: string; alt?: string;
   decorative?: boolean; attrs?: Record<string, string | number | boolean>;
 }
-const { k, sizes = '100vw', eager = false, high = false, class: cls = '', alt, decorative = false, attrs = {} } = Astro.props;
+const { k, sizes = '100vw', eager = false, high = false, low = false, class: cls = '', alt, decorative = false, attrs = {} } = Astro.props;
 const m = img(k);
 ---
 <picture class={`pic ${cls}`} style={`--pc:${m.color}`} {...attrs}>
@@ -14,7 +14,7 @@ const m = img(k);
     src={fallback(m)} width={m.w} height={m.h}
     alt={decorative ? '' : (alt ?? m.alt)}
     loading={eager ? 'eager' : 'lazy'} decoding="async"
-    fetchpriority={high ? 'high' : undefined}
+    fetchpriority={high ? 'high' : low ? 'low' : undefined}
     style={`object-position:${pos(m)}`}
     data-key={m.key} data-fx={m.focus[0]} data-fy={m.focus[1]}
   />

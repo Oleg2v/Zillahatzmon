@@ -60,7 +60,7 @@ const failed = new WeakSet<Fn>();
 export function start() {
   document.body.append(probe, probeL);
   if (!reduce) {
-    lenis = new Lenis({ autoRaf: false, lerp: 0.085, smoothWheel: true, syncTouch: false, anchors: { offset: 0 } as any });
+    lenis = new Lenis({ autoRaf: false, lerp: 0.085, smoothWheel: true, syncTouch: false });
   }
   history.scrollRestoration = 'manual';
   measureAll();

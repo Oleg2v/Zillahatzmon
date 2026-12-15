@@ -19,10 +19,10 @@ import Pic from './Pic.astro';
         <div class="svc__bottom">
           <ol class="svc__list" data-svc-list>
             {SERVICES.map((s, i) => (
-              <li class={i === 0 ? 'on' : ''}><span class="i" aria-hidden="true">({i + 1})</span><span class="nm">{s.name}</span></li>
+              <li class={i === 0 ? 'on' : ''}><span class="i" aria-hidden="true">({i + 1})</span><span class="nm">{s.name}</span><span class="sr-only">: {s.text}</span></li>
             ))}
           </ol>
-          <div class="svc__desc" data-svc-desc>
+          <div class="svc__desc" data-svc-desc aria-hidden="true">
             {SERVICES.map((s, i) => <p class={i === 0 ? 'on' : ''} data-split-lines>{s.text}</p>)}
           </div>
         </div>

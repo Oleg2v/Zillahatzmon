@@ -30,6 +30,9 @@ export function mount(box: HTMLElement, imgs: HTMLImageElement[], sec: HTMLEleme
     geo.computeBoundingSphere();
     const mat = new MeshBasicMaterial({ color: 0xffffff, transparent: true, depthWrite: false });
     mats.push(mat);
+    // no blank white panel while the photo is still on its way
+    const mesh = new Mesh(geo, mat);
+    mesh.visible = false;
     // An <img> chosen from a srcset reports its size in CSS px, not the pixels it decoded, so three
     // would allocate the wrong texture size. Copy the decoded pixels to a canvas of known size first.
     const apply = async () => {
@@ -47,11 +50,14 @@ export function mount(box: HTMLElement, imgs: HTMLImageElement[], sec: HTMLEleme
         if (ia > pa) { tex.repeat.set(pa / ia, 1); tex.offset.set((1 - pa / ia) / 2, 0); }
         else { tex.repeat.set(1, ia / pa); tex.offset.set(0, (1 - ia / pa) / 2); }
         mat.map?.dispose(); mat.map = tex; mat.needsUpdate = true;
+        mesh.visible = true;
+        // the ring takes over from the flat photos once the photo facing you is on it
+        if (i === 0) sec.classList.add('three');
       } catch { /* the DOM photo stays as the fallback */ }
     };
     if (img.complete) apply();
     img.addEventListener('load', apply);
-    ring.add(new Mesh(geo, mat));
+    ring.add(mesh);
   });
 
   let w = 0, h = 0, yaw = 0, pitch = 0, rot = 0, fov = 50;
@@ -68,7 +74,6 @@ export function mount(box: HTMLElement, imgs: HTMLImageElement[], sec: HTMLEleme
     fov = narrow ? 58 : 50;
     cam.updateProjectionMatrix();
   };
-  sec.classList.add('three');
   onFrame(() => {
     if (!svcState.visible) return;
     size();

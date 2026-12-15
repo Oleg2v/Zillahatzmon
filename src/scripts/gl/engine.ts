@@ -75,8 +75,11 @@ export class Engine {
     if (this.tex.has(img) || this.pending.has(img)) return;
     if (!img.complete || !img.naturalWidth) { img.loading = 'eager'; return; }
     this.pending.add(img);
-    const scale = Math.min(1, this.maxW / img.naturalWidth);
-    const w = Math.max(1, Math.round(img.naturalWidth * scale)), h = Math.max(1, Math.round(img.naturalHeight * scale));
+    // an <img> picked from a srcset reports its size in CSS px; the file name carries the decoded width
+    const m = /-(\d+)\.(?:avif|webp|jpe?g|png)(?:\?|$)/.exec(img.currentSrc || img.src);
+    const nw = m ? +m[1] : img.naturalWidth, nh = nw * img.naturalHeight / img.naturalWidth;
+    const scale = Math.min(1, this.maxW / nw);
+    const w = Math.max(1, Math.round(nw * scale)), h = Math.max(1, Math.round(nh * scale));
     const upload = (src: TexImageSource) => {
       const gl = this.gl;
       const t = gl.createTexture()!;

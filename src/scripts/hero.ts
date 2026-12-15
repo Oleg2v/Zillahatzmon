@@ -55,18 +55,38 @@ export function initHero() {
     slogan.style.transformOrigin = `${(oBox.x + OCX * fs - sl.x).toFixed(1)}px ${(oBox.y + baseFromTop - OCY * fs - sl.y).toFixed(1)}px`;
   });
 
-  // phone tilt (iOS asks once, on the first tap in the hero)
+  // phone tilt, in screen axes whichever way the phone is turned, around the angle it is held at
+  // (iOS asks on a tap while the hero is on screen, and asks again until it gets an answer)
+  let n0x: number | null = null, n0y = 0;
   const onOrient = (e: DeviceOrientationEvent) => {
     if (e.gamma == null || e.beta == null) return;
+    const ang = ((screen.orientation?.angle ?? (window as any).orientation ?? 0) + 360) % 360;
+    let x: number, yv: number;
+    if (ang === 90) { x = e.beta; yv = -e.gamma; }
+    else if (ang === 270) { x = -e.beta; yv = e.gamma; }
+    else if (ang === 180) { x = -e.gamma; yv = -e.beta; }
+    else { x = e.gamma; yv = e.beta; }
+    if (n0x === null) { n0x = x; n0y = clamp(yv, 20, 70); }
+    // the rest position follows slowly, so a phone held flat or lying down still has room to lean
+    n0x += (x - n0x) * 0.0025; n0y += (clamp(yv, 10, 80) - n0y) * 0.0025;
     S.hasTilt = true;
-    S.tiltX = clamp(e.gamma / 28, -1, 1);
-    S.tiltY = clamp((e.beta - 45) / 28, -1, 1);
+    S.tiltX = clamp((x - n0x) / 24, -1, 1);
+    S.tiltY = clamp((yv - n0y) / 24, -1, 1);
   };
+  addEventListener('orientationchange', () => { n0x = null; });
   const DOE = (window as any).DeviceOrientationEvent;
   if (!reduce && DOE) {
     if (typeof DOE.requestPermission === 'function') {
-      const ask = () => { DOE.requestPermission().then((s: string) => { if (s === 'granted') addEventListener('deviceorientation', onOrient); }).catch(() => {}); hero.removeEventListener('touchend', ask); };
-      hero.addEventListener('touchend', ask, { passive: true });
+      let asking = false;
+      const ask = () => {
+        if (asking || p >= 1) return;
+        asking = true;
+        DOE.requestPermission().then((s: string) => {
+          removeEventListener('touchend', ask);
+          if (s === 'granted') addEventListener('deviceorientation', onOrient);
+        }).catch(() => {}).finally(() => { asking = false; });
+      };
+      addEventListener('touchend', ask, { passive: true });
     } else addEventListener('deviceorientation', onOrient, { passive: true });
   }
   // touch drag also moves the light
@@ -108,13 +128,13 @@ export function initHero() {
 
   onFrame(() => {
     const y = S.y - heroTop;
-    p = clamp(y / Math.max(1, heroH - S.vh));
+    p = clamp(y / Math.max(1, heroH - S.lvh));
     const active = y < heroH && !(done && p >= 1);
     if (p >= 1) {
-      if (!done) { done = true; cars.forEach((c) => c.classList.remove('on')); carI = -2; sheet.style.visibility = 'hidden'; inner.style.visibility = 'hidden'; mark.style.visibility = 'hidden'; badge.style.visibility = 'hidden'; place(1, 1, 1); world.classList.add('dove'); }
+      if (!done) { done = true; cars.forEach((c) => c.classList.remove('on')); carI = -2; sheet.style.visibility = 'hidden'; inner.style.opacity = '0'; inner.style.pointerEvents = 'none'; mark.style.visibility = 'hidden'; badge.style.visibility = 'hidden'; place(1, 1, 1); world.classList.add('dove'); }
       return;
     }
-    if (done) { done = false; sheet.style.visibility = ''; inner.style.visibility = ''; mark.style.visibility = ''; badge.style.visibility = ''; world.classList.remove('dove'); }
+    if (done) { done = false; sheet.style.visibility = ''; inner.style.opacity = ''; inner.style.pointerEvents = ''; mark.style.visibility = ''; badge.style.visibility = ''; world.classList.remove('dove'); }
     if (!active) return;
 
     // carousel in the O

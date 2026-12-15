@@ -3,10 +3,10 @@ import { SITE, MENU } from '../content/site';
 ---
 <a class="skip" href="#work">Skip to selected work</a>
 <header class="hdr" data-hdr>
-  <a class="hdr__brand" href="#top" aria-label="Studio Zillah Atzmon, back to top"><span class="l">{SITE.brand}</span><span class="s">{SITE.brandShort}</span></a>
+  <a class="hdr__brand" href="#top"><span class="l">{SITE.brand}</span><span class="s">{SITE.brandShort}</span><span class="sr-only">, back to top</span></a>
   <button class="menu-btn" type="button" aria-expanded="false" aria-controls="menu" data-menu-btn><i aria-hidden="true"></i><span class="sr-only" data-menu-label>Menu</span></button>
 </header>
-<div class="menu" id="menu" data-menu aria-hidden="true">
+<div class="menu" id="menu" data-menu role="dialog" aria-modal="true" aria-label="Menu" aria-hidden="true" data-lenis-prevent>
   <nav aria-label="Main">
     <ol>
       {MENU.map((m, i) => (

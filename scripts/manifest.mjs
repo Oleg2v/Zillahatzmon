@@ -48,7 +48,7 @@ export const IMAGES = [
   { key: 'svc-content', src: F + 'q232aq3wHSvWtnFUAmzeKihk9J4.jpg', alt: 'A woman walking past glass and plants in a warmly lit interior', focus: [0.5, 0.5] },
   { key: 'svc-social', src: F + '4adM6Y5VP528ywXgg5MtxGkkBA.jpg', alt: 'Wine bottles chilling in a steel ice well beside stacked glasses', focus: [0.5, 0.5] },
   // About
-  { key: 'about-studio', src: F + 'VyDX4JFOLEOWQGVSEOi5uv9Sdg.png', alt: 'Studio interior with a sea painting and a leather chair, marked with the studio Zillah Atzmon wordmark', focus: [0.5, 0.5] },
+  { key: 'about-studio', src: F + 'VyDX4JFOLEOWQGVSEOi5uv9Sdg.png', alt: 'Room with a sea painting, a sculptural wooden table and a leather sling chair, with the studio Zillah Atzmon wordmark', focus: [0.5, 0.5] },
   // Contact
   { key: 'contact-a', src: F + 'dJNEVjDitZL4BavPOs74QM1ng.jpg', alt: 'Sunlit room with a slim console table, a vase and a framed print', focus: [0.5, 0.5] },
   { key: 'contact-b', src: F + '8Xzj18IHgBtluiWrRSZjmJdqNy8.jpg', alt: 'Lunch table with bread, small plates and a silver cloche', focus: [0.5, 0.5] },

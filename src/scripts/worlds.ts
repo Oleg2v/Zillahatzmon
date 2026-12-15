@@ -47,7 +47,8 @@ export function initWorlds(hero: { progress: () => number }) {
       keys.sort((a, b) => a.y - b.y);
       w.keys = keys;
       const segs: Seg[] = [{ y: -1e9, f: 1 }];
-      w.beats.forEach((b, j) => segs.push({ y: docTop(b) - (j === 0 ? 0.62 : 0.5) * vh, f: b.hasAttribute('data-full') ? 1 : 0 }));
+      // the frame reaches its column before the first paragraph comes up, so text never crosses the photo
+      w.beats.forEach((b, j) => segs.push({ y: docTop(b) - (j === 0 ? 0.98 : 0.5) * vh, f: b.hasAttribute('data-full') ? 1 : 0 }));
       segs.push({ y: docTop(w.out) - 0.5 * vh, f: 1 });
       w.segs = segs;
       w.rectKey = '';
@@ -111,7 +112,9 @@ export function initWorlds(hero: { progress: () => number }) {
       let f = 1;
       if (S.desktop && !(w.first && hero.progress() < 1)) {
         f = w.segs[0].f;
-        for (let i = 1; i < w.segs.length; i++) f = lerp(f, w.segs[i].f, smooth(w.segs[i].y - 0.24 * vh, w.segs[i].y + 0.24 * vh, y));
+        // reduced motion: the frame changes place in one step instead of travelling
+        if (reduce) { for (let i = 1; i < w.segs.length; i++) if (w.segs[i].y <= y) f = w.segs[i].f; }
+        else for (let i = 1; i < w.segs.length; i++) f = lerp(f, w.segs[i].f, smooth(w.segs[i].y - 0.24 * vh, w.segs[i].y + 0.24 * vh, y));
       }
       w.f = f;
       const sw = w.sw, sh = w.sh;
